@@ -857,6 +857,41 @@
       border: 1px solid rgba(90, 15, 34, 0.15);
     }
 
+    /* PHOTOGRAPHY */
+    .photo-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .photo-tile img {
+      display: block;
+      width: 100%;
+      aspect-ratio: 4 / 5;
+      object-fit: cover;
+      border-radius: 4px;
+      border: 1px solid rgba(90, 15, 34, 0.12);
+    }
+
+    .photo-tile figcaption {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.72rem;
+      letter-spacing: 0.06em;
+      color: var(--ink-muted);
+      margin-top: 8px;
+      line-height: 1.5;
+    }
+
+    .shoot-credits {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.74rem;
+      line-height: 1.7;
+      color: var(--ink-muted);
+      margin-top: 14px;
+    }
+
+    .shoot-credits strong { color: var(--burgundy); font-weight: 700; }
+
     /* ENGINEERING CARDS */
     .eng-card {
       background: var(--eng-surface);
@@ -962,7 +997,7 @@
     @media (max-width: 820px) {
       .hero-stage { cursor: auto; }
       .viewfinder-cursor { display: none; }
-      .eng-metrics, .grid-2, .grid-3 { grid-template-columns: 1fr; }
+      .eng-metrics, .grid-2, .grid-3, .photo-grid { grid-template-columns: 1fr; }
       .hero-card-cinema { grid-template-columns: 1fr; padding: 28px 22px; }
       .headshot-frame { max-width: 260px; margin: 0 auto; }
       .performer-profile { grid-template-columns: 1fr; }
@@ -1107,6 +1142,7 @@
           <button class="subtab-btn active" onclick="switchSubtab('cinema', 'broadcast', this)">Broadcast &amp; Camera</button>
           <button class="subtab-btn" onclick="switchSubtab('cinema', 'blender', this)">Creative Tech &amp; Blender</button>
           <button class="subtab-btn" onclick="switchSubtab('cinema', 'acting', this)">Acting &amp; On-Camera</button>
+          <button class="subtab-btn" onclick="switchSubtab('cinema', 'photo', this)">Photography</button>
           <button class="subtab-btn" onclick="switchSubtab('cinema', 'about', this)">About Me</button>
         </div>
 
@@ -1229,7 +1265,84 @@
           </div>
         </div>
 
-        <!-- TAB 4: ABOUT ME -->
+        <!-- TAB 4: PHOTOGRAPHY & MODELING -->
+        <div class="tab-pane" id="cinema-photo">
+          <div class="cinema-card" style="margin-bottom: 24px;">
+            <div class="card-meta">Photography &amp; Modeling • Hook'd Magazine, UT Austin</div>
+            <h3 class="card-title">Editorial Work</h3>
+            <div class="card-sub">Photographer, model, and set designer for UT Austin's student fashion and culture publication</div>
+            <ul class="clean-list">
+              <li>Photographed editorial spreads for Hook'd Magazine, including the "Lazy Olympics" and "Infinite Journey in Finding Home" features.</li>
+              <li>Modeled in editorial shoots, including "My Mother's Face" and "Ay Que Chula."</li>
+              <li>Contributed set design to "Infinite Journey in Finding Home."</li>
+            </ul>
+            <div class="pill-row">
+              <span class="pill">Editorial Photography</span>
+              <span class="pill">Fashion</span>
+              <span class="pill">Portrait</span>
+              <span class="pill">Modeling</span>
+              <span class="pill">Set Design</span>
+              <a href="https://www.hookdmag.com/" target="_blank" rel="noopener" class="pill pill-green" style="text-decoration: none;">View on hookdmag.com →</a>
+            </div>
+          </div>
+
+          <div class="photo-grid">
+            <figure class="photo-tile">
+              <img src="photos/shoot-lazy-olympics.jpg" alt="The Lazy Olympics editorial spread, photographed by Daiara Garcia" />
+              <figcaption>
+                <strong>The Lazy Olympics</strong> • Fatima Grano
+                <div class="shoot-credits">
+                  Photography: <strong>Daiara Garcia</strong><br>
+                  Styling: Briana Stubblefield<br>
+                  Modeling: Hailey Walker, Niamh Glancy, Alexa Sanchez, Sandra Cong<br>
+                  HMU: Itzel Casillas • Layout: Gray Marry
+                </div>
+              </figcaption>
+            </figure>
+
+            <figure class="photo-tile">
+              <img src="photos/shoot-infinite-journey.jpg" alt="The Infinite Journey in Finding Home editorial spread, with Daiara Garcia as photographer and set designer" />
+              <figcaption>
+                <strong>The Infinite Journey in Finding Home</strong> • Anum Tayyab
+                <div class="shoot-credits">
+                  Photography: <strong>Daiara Garcia &amp; Ryland Russell</strong><br>
+                  Set Design: <strong>Daiara Garcia</strong><br>
+                  Styling: Riziki Mathenge<br>
+                  Modeling: Heather Ravech<br>
+                  HMU: Sage Diaz • Layout: Ava Bathurst
+                </div>
+              </figcaption>
+            </figure>
+
+            <figure class="photo-tile">
+              <img src="photos/shoot-mothers-face.jpg" alt="My Mother's Face editorial spread, with Daiara Garcia modeling" />
+              <figcaption>
+                <strong>My Mother's Face</strong> • Menjivar Marlenie
+                <div class="shoot-credits">
+                  Photography: Regina Magaña Chavez<br>
+                  Modeling: <strong>Daiara Garcia</strong><br>
+                  Styling: April Chiu • HMU: Diana Farmer<br>
+                  Set Design: Francesca Cadet • Layout: Samantha Lucille Natividad
+                </div>
+              </figcaption>
+            </figure>
+
+            <figure class="photo-tile">
+              <img src="photos/shoot-ay-que-chula.jpg" alt="Ay Que Chula editorial spread, with Daiara Garcia modeling" />
+              <figcaption>
+                <strong>Ay Que Chula</strong> • Justice Morris
+                <div class="shoot-credits">
+                  Photography: Ethan Rodarte<br>
+                  Modeling: <strong>Daiara Garcia &amp; Linda Sanchez</strong><br>
+                  Styling: Shelby Rose Yeary &amp; Linda Sanchez<br>
+                  Set Design: Mikia Quevara
+                </div>
+              </figcaption>
+            </figure>
+          </div>
+        </div>
+
+        <!-- TAB 5: ABOUT ME -->
         <div class="tab-pane" id="cinema-about">
           <div class="editorial-banner">
             <div class="cinema-eyebrow">Behind the Lens &amp; the Code</div>
@@ -1265,6 +1378,22 @@
                 Served as Chapter President &amp; Social Chair for Sigma Lambda Alpha Sorority Inc. (Eta Chapter) and External Relations Officer for the Association of Computational Engineers.
               </p>
             </article>
+          </div>
+
+          <h3 class="card-title" style="margin: 48px 0 18px; font-size: 1.6rem;">Abroad, Through the Lens</h3>
+          <div class="photo-grid">
+            <figure class="photo-tile">
+              <img src="photos/abroad-tokyo.jpg" alt="Tokyo, Japan" />
+              <figcaption>Tokyo, Japan</figcaption>
+            </figure>
+            <figure class="photo-tile">
+              <img src="photos/abroad-oaxaca.jpg" alt="Oaxaca, Mexico" />
+              <figcaption>Oaxaca, Mexico</figcaption>
+            </figure>
+            <figure class="photo-tile">
+              <img src="photos/abroad-london.jpg" alt="London, UK" />
+              <figcaption>London, UK</figcaption>
+            </figure>
           </div>
         </div>
       </div>
