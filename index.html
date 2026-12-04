@@ -52,9 +52,9 @@
       position: fixed;
       top: 0; left: 0; right: 0;
       z-index: 1000;
-      display: flex;
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
       align-items: center;
-      justify-content: space-between;
       padding: 14px 28px;
       background: rgba(10, 14, 11, 0.85);
       backdrop-filter: blur(12px);
@@ -68,6 +68,7 @@
     }
 
     .brand {
+      justify-self: start;
       display: flex;
       align-items: center;
       gap: 10px;
@@ -93,6 +94,7 @@
     }
 
     .world-switcher {
+      justify-self: center;
       display: flex;
       gap: 6px;
       background: rgba(255, 255, 255, 0.06);
@@ -136,6 +138,7 @@
     }
 
     .nav-contact {
+      justify-self: end;
       font-family: 'JetBrains Mono', monospace;
       font-size: 0.75rem;
       text-decoration: none;
@@ -174,6 +177,17 @@
       justify-content: center;
       align-items: center;
       padding: 90px 24px 110px;
+    }
+
+    /* Strip under the hero: burgundy in Cinema, black in Engineering */
+    .hero-foot {
+      height: 70px;
+      background: var(--burgundy-deep);
+      transition: background 0.4s ease;
+    }
+
+    body:not(.mode-cinema) .hero-foot {
+      background: var(--eng-bg);
     }
 
     /* BASE LAYER: ENGINEERING */
@@ -360,6 +374,7 @@
       z-index: 3;
       max-width: 1000px;
       width: 100%;
+      margin-top: 70px;
       padding: 44px 46px;
       border-radius: 4px;
       border: 1px solid rgba(255, 255, 255, 0.16);
@@ -933,6 +948,97 @@
       color: var(--eng-green-dim);
     }
 
+    /* STRATOFOAM FEATURE */
+    .eng-feature {
+      background: var(--eng-surface);
+      border: 1px solid var(--eng-green);
+      border-radius: 12px;
+      padding: 36px;
+      margin-bottom: 28px;
+      box-shadow: 0 0 40px rgba(52, 211, 153, 0.12);
+    }
+
+    .eng-feature-title {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: clamp(2rem, 4vw, 3rem);
+      font-weight: 700;
+      color: #ffffff;
+      line-height: 1.05;
+      margin-bottom: 12px;
+    }
+
+    .eng-feature-desc {
+      font-size: 0.95rem;
+      color: var(--eng-muted);
+      max-width: 760px;
+      margin-bottom: 26px;
+    }
+
+    .eng-feature .clean-list { color: var(--eng-muted); font-size: 0.92rem; }
+
+    .eng-stats {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+      margin: 26px 0 8px;
+    }
+
+    .eng-stat {
+      border: 1px solid var(--eng-border);
+      background: rgba(6, 10, 7, 0.85);
+      padding: 16px;
+      border-radius: 8px;
+    }
+
+    .eng-stat-val {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: #ffffff;
+    }
+
+    .eng-stat-label {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.7rem;
+      color: var(--eng-muted);
+      margin-top: 4px;
+      line-height: 1.4;
+    }
+
+    .eng-sub {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.78rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--eng-green);
+      margin: 32px 0 14px;
+    }
+
+    .feat-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+    }
+
+    .feat-fig.wide { grid-column: 1 / -1; }
+
+    .feat-fig img {
+      display: block;
+      width: 100%;
+      height: auto;
+      border-radius: 6px;
+      border: 1px solid var(--eng-border);
+      background: #ffffff;
+    }
+
+    .feat-fig figcaption {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.74rem;
+      color: var(--eng-muted);
+      margin-top: 8px;
+      line-height: 1.5;
+    }
+
     /* EDITORIAL ABOUT ME */
     .editorial-banner {
       background: linear-gradient(135deg, var(--burgundy-deep), var(--burgundy));
@@ -997,13 +1103,14 @@
     @media (max-width: 820px) {
       .hero-stage { cursor: auto; }
       .viewfinder-cursor { display: none; }
-      .eng-metrics, .grid-2, .grid-3, .photo-grid { grid-template-columns: 1fr; }
-      .hero-card-cinema { grid-template-columns: 1fr; padding: 28px 22px; }
+      .eng-metrics, .grid-2, .grid-3, .photo-grid, .eng-stats, .feat-grid { grid-template-columns: 1fr; }
+      .hero-card-cinema { grid-template-columns: 1fr; padding: 28px 22px; margin-top: 60px; }
       .headshot-frame { max-width: 260px; margin: 0 auto; }
       .performer-profile { grid-template-columns: 1fr; }
       .performer-profile img { max-width: 240px; }
-      .topbar { padding: 12px 16px; }
+      .topbar { padding: 12px 16px; grid-template-columns: 1fr auto; }
       .nav-contact { display: none; }
+      .world-switcher { justify-self: end; }
       .hero-card-eng { padding: 28px 22px; }
       .letterbox { height: 5vh; }
     }
@@ -1058,8 +1165,8 @@
             <div class="eng-metric-val">NASA JSC / TSL</div>
           </div>
           <div class="eng-metric-box">
-            <div class="eng-metric-label">FEA Accuracy</div>
-            <div class="eng-metric-val">~4% vs SwRI Test</div>
+            <div class="eng-metric-label">Senior Design</div>
+            <div class="eng-metric-val">14.1 g<sub>rms</sub> Passed</div>
           </div>
           <div class="eng-metric-box">
             <div class="eng-metric-label">Languages</div>
@@ -1125,6 +1232,9 @@
       <button class="hero-ctrl-btn eng-btn" id="ctrl-eng" onclick="setLensMode('eng')">Lock Engineering</button>
     </div>
   </section>
+
+  <!-- STRIP UNDER HERO (color follows the active world) -->
+  <div class="hero-foot"></div>
 
   <!-- MAIN PORTFOLIO WORKSPACE -->
   <main class="workspace" id="portfolio">
@@ -1452,20 +1562,87 @@
 
         <!-- ENG TAB 2: PROJECTS -->
         <div class="tab-pane" id="eng-projects">
-          <div class="grid-3">
-            <article class="eng-card">
-              <div class="eng-card-org">SPRING 2026 // SWRI SPONSORED</div>
-              <h3 class="eng-card-title">Stratofoam Panel FEA &amp; Testing</h3>
-              <ul class="clean-list">
-                <li>Diagnosed a 3.8 Hz rigid-body mode in ANSYS FEA, corrected mounting-hole boundary conditions, and predicted a ~115 Hz first bending mode within ~4% of SwRI vibration testing (~120 Hz).</li>
-                <li>Performed modal, random-vibration, and von Mises stress analyses under GEVS loading and manufactured aluminum/HDPE sandwich panels.</li>
-              </ul>
-              <div class="pill-row">
-                <span class="eng-pill">ANSYS Mechanical</span>
-                <span class="eng-pill">FEA / V&amp;V</span>
-              </div>
-            </article>
 
+          <article class="eng-feature">
+            <div class="eng-card-org">SPRING 2026 // SENIOR DESIGN // SWRI SPONSORED</div>
+            <h3 class="eng-feature-title">Stratofoam Spacecraft Panel</h3>
+            <p class="eng-feature-desc">
+              A foam-core sandwich panel designed, built, and tested against NASA launch environment requirements (GSFC-STD-7000B and NASA-STD-7002B). I was on both the simulation and manufacturing teams, and I attended the SwRI thermal and vibration testing.
+            </p>
+
+            <div class="eng-stats">
+              <div class="eng-stat">
+                <div class="eng-stat-val">14.1 g<sub>rms</sub></div>
+                <div class="eng-stat-label">Random vibration, all 3 axes passed</div>
+              </div>
+              <div class="eng-stat">
+                <div class="eng-stat-val">0</div>
+                <div class="eng-stat-label">Structural anomalies after SwRI testing</div>
+              </div>
+              <div class="eng-stat">
+                <div class="eng-stat-val">3</div>
+                <div class="eng-stat-label">Panel variants built at Texas Inventionworks</div>
+              </div>
+              <div class="eng-stat">
+                <div class="eng-stat-val">5.8–6.0 hr</div>
+                <div class="eng-stat-label">Effective soak per valid thermal plateau</div>
+              </div>
+            </div>
+
+            <div class="eng-sub">My Role</div>
+            <ul class="clean-list">
+              <li><strong>Vibration and modal simulation (Ansys):</strong> worked with Pranjal Adhikari on the modal table, von Mises stress results, and margin of safety checks.</li>
+              <li><strong>Manufacturing:</strong> helped prepare materials and assemble panels, including surface prep, epoxy bonding, and drilling and fastening at TIW.</li>
+              <li><strong>Testing:</strong> attended SwRI thermal cycling and random vibration tests.</li>
+              <li><strong>Report:</strong> wrote the Conclusions and Future Work sections.</li>
+            </ul>
+
+            <div class="eng-sub">Simulation</div>
+            <div class="feat-grid">
+              <figure class="feat-fig">
+                <img src="startofoam_report/figures/Z-axis_stress.png" alt="Von Mises stress from Z-axis random vibration simulation" />
+                <figcaption>Ansys von Mises stress, Z-axis random vibration. Peak stress concentrates around the screw holes.</figcaption>
+              </figure>
+              <figure class="feat-fig">
+                <img src="startofoam_report/figures/Z-axis_deformation.png" alt="Total deformation from Z-axis random vibration simulation" />
+                <figcaption>Ansys total deformation, Z-axis random vibration.</figcaption>
+              </figure>
+              <figure class="feat-fig">
+                <img src="startofoam_report/figures/PanelInAnsys.png" alt="Full panel model in Ansys" />
+                <figcaption>Full panel model set up in Ansys.</figcaption>
+              </figure>
+              <figure class="feat-fig">
+                <img src="startofoam_report/figures/alum_test_strip.png" alt="Aluminum test strip stress model" />
+                <figcaption>Refined aluminum test-strip model used for quantitative stress checks.</figcaption>
+              </figure>
+            </div>
+
+            <div class="eng-sub">Manufacturing</div>
+            <div class="feat-grid">
+              <figure class="feat-fig">
+                <img src="startofoam_report/figures/panel-isometric.png" alt="Isometric CAD view of the Stratofoam panel" />
+                <figcaption>CAD isometric view of the panel.</figcaption>
+              </figure>
+              <figure class="feat-fig">
+                <img src="startofoam_report/figures/panel-layup-section.png" alt="Layer stack cross-section of the panel" />
+                <figcaption>Layer stack: aluminum facesheet, CFRP, HDPE, and aluminum foam core.</figcaption>
+              </figure>
+              <figure class="feat-fig wide">
+                <img src="startofoam_report/figures/WasherImprint.png" alt="Washer imprint around a mounting hole" />
+                <figcaption>Washer imprint around each mounting hole, modeled as a boundary condition.</figcaption>
+              </figure>
+            </div>
+
+            <div class="eng-sub">Testing</div>
+            <div class="feat-grid">
+              <figure class="feat-fig wide">
+                <img src="startofoam_report/figures/z-axis%20vibe.JPG" alt="Z-axis vibration transmission curve from SwRI" />
+                <figcaption>Z-axis random vibration transmission curve from SwRI testing.</figcaption>
+              </figure>
+            </div>
+          </article>
+
+          <div class="grid-3">
             <article class="eng-card">
               <div class="eng-card-org">SPRING 2025 // OPENFOAM &amp; PARAVIEW</div>
               <h3 class="eng-card-title">CFD Analysis of Tesla Valve</h3>
