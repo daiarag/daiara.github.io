@@ -326,12 +326,12 @@
       z-index: 1;
     }
 
-    /* Letterbox bars */
+    /* Letterbox bars (burgundy so they blend with the strip below) */
     .letterbox {
       position: absolute;
       left: 0; right: 0;
       height: 7vh;
-      background: #000;
+      background: var(--burgundy-deep);
       z-index: 2;
       pointer-events: none;
     }
@@ -374,7 +374,6 @@
       z-index: 3;
       max-width: 1000px;
       width: 100%;
-      margin-top: 70px;
       padding: 44px 46px;
       border-radius: 4px;
       border: 1px solid rgba(255, 255, 255, 0.16);
@@ -1039,6 +1038,15 @@
       line-height: 1.5;
     }
 
+    /* CENTERED PROJECT PAIR */
+    .eng-pair {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px;
+      max-width: 760px;
+      margin: 0 auto;
+    }
+
     /* EDITORIAL ABOUT ME */
     .editorial-banner {
       background: linear-gradient(135deg, var(--burgundy-deep), var(--burgundy));
@@ -1103,8 +1111,8 @@
     @media (max-width: 820px) {
       .hero-stage { cursor: auto; }
       .viewfinder-cursor { display: none; }
-      .eng-metrics, .grid-2, .grid-3, .photo-grid, .eng-stats, .feat-grid { grid-template-columns: 1fr; }
-      .hero-card-cinema { grid-template-columns: 1fr; padding: 28px 22px; margin-top: 60px; }
+      .eng-metrics, .grid-2, .grid-3, .photo-grid, .eng-stats, .feat-grid, .eng-pair { grid-template-columns: 1fr; }
+      .hero-card-cinema { grid-template-columns: 1fr; padding: 28px 22px; }
       .headshot-frame { max-width: 260px; margin: 0 auto; }
       .performer-profile { grid-template-columns: 1fr; }
       .performer-profile img { max-width: 240px; }
@@ -1642,7 +1650,7 @@
             </div>
           </article>
 
-          <div class="grid-3">
+          <div class="eng-pair">
             <article class="eng-card">
               <div class="eng-card-org">SPRING 2025 // OPENFOAM &amp; PARAVIEW</div>
               <h3 class="eng-card-title">CFD Analysis of Tesla Valve</h3>
